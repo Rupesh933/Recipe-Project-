@@ -1,0 +1,26 @@
+{% extends "vege/base.html" %}
+
+{% block title %} Update Recipe {% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <form  class="col-6 mx-auto card p-4 shadow-lg" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <center class="fs-2 fw-semibold">Update Recipe</center>
+  <div class="form-group">
+    <label for="exampleInputEmail1">New Recipe Name</label>
+    <input type="text" class="form-control" name="receipe_name" placeholder="Recipe Name" value="{{ receipe.receipe_name}}">
+  </div>
+  <div class="form-group">
+    <label for="form-control">New Recipe Description</label>
+    <textarea class="form-control" name="receipe_description" rows="3">{{ receipe.receipe_description}}</textarea>
+  </div>
+  <div class="form-group flex mt-2 mb-2">
+    <label for="exampleInputFile">File input</label>
+    <input type="file" id="exampleInputFile" name="receipe_image">
+  </div>
+  <div class="flex ">
+  <button type="submit" class="btn btn-primary rounded mx-auto d-block">Update Recipe</button>
+  <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+  </div>
+{% endblock content %}

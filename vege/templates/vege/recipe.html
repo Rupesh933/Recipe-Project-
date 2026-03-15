@@ -1,0 +1,77 @@
+{% extends "vege/base.html" %}
+
+{% block title %} Recipe Project {% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <form  class="col-6 mx-auto card p-4 shadow-lg" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <center class="fs-2 fw-semibold">Add Recipe</center>
+  <div class="form-group">
+    <label for="exampleInputEmail1">Recipe Name</label>
+    <input type="text" class="form-control" name="receipe_name" placeholder="Recipe Name">
+  </div>
+  <div class="form-group">
+    <label for="form-control">Recipe Description</label>
+    <textarea class="form-control" name="receipe_description" rows="3"></textarea>
+  </div>
+  <div class="form-group flex mt-2 mb-2">
+    <label for="exampleInputFile">File input</label>
+    <input type="file" id="exampleInputFile" name="receipe_image">
+  </div>
+  <div class="checkbox">
+    <label>
+      <input type="checkbox"> Check me out
+    </label>
+  </div>
+  <div class="flex ">
+  <button type="submit" class="btn btn-primary rounded mx-auto d-block">Add Recipe</button>
+  <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+  </div>
+</form>
+</div>
+<hr>
+<!-- Searching Part -->
+<div class="container mt-5 w-75 d-flex justify-content-center">
+  <form class="form-inline my-2 my-lg-0 d-flex gap-3 " style="width:500px;" action="/recipes/" method="get">
+      <input class="form-control mr-sm-2" name="search" placeholder="Search" aria-label="Search">
+      <button class="btn btn btn-secondary my-2 my-sm-0" type="submit">Search</button>
+    </form>
+</div>
+
+<!-- All Data -->
+<hr class="mt-5">
+<div class=" container mt-5">
+    <center class="fs-3">YOUR ORDER</center>
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Receipe Name</th>
+      <th scope="col">Receipe Description</th>
+      <th scope="col">Receipe Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for res in receipe %}
+    <tr>
+      <th scope="row">{{ forloop.counter}}</th>
+      <td>{{ res.receipe_name }}</td>
+      <td>{{ res.receipe_description }}</td>
+      <td>
+        {% if res.receipe_image %}
+          <img style="height: 200px;" src="{{ res.receipe_image.url }}" alt="{{ res.receipe_name }}" loading="lazy">
+        {% else %}
+          <p>No image</p>
+        {% endif %}
+      </td>
+      <td class="d-flex gap-3">
+        <a href="/delete/{{ res.id }}/" class="btn btn-danger text-decoration-none text-light">Delete</a>
+        <a href="/update_recipe/{{ res.id }}" class="btn btn-success text-decoration-none text-light">Update</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock content %}
