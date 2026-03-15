@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Recipe Project
 
 A Django-based web application for managing and searching recipes. Users can add, view, update, and delete recipes with images and descriptions.
@@ -431,4 +432,5 @@ Open source - Feel free to modify and use as needed.
 
 ---
 
-**Last Updated:** March 15, 2026
+**Last Updated:** March 15, 2026#   R e c i p e - P r o j e c t -  
+ 
